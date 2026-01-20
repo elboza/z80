@@ -1,0 +1,29 @@
+org $8000
+  ld a,(lines_per_block)
+  inc a
+  ld e,a
+init_video:
+  dec e
+  ld a,e
+  cp 0
+  jr z, exit
+  ld bc, (video_addr)
+  ld hl,(video_len)
+cic_vaddr:
+  ld a,(bc)
+  sla a
+  ld (bc),a
+  inc bc
+  dec hl
+  ld a,h
+  or l
+  jr z, init_video
+  jp cic_vaddr
+exit:
+  ret
+video_len:
+  defw 6144
+lines_per_block:
+  defb 8
+video_addr:
+  defw 16384
